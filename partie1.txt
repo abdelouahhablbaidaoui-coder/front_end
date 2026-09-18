@@ -1,0 +1,46 @@
+1- le mot-clé utilisé pour qu'une classe hérite d'une autre classe est : extends
+
+2-  les variables superglobale : $_POST $_GET $_SERVER $_COOKIE, $_FILES ou $_REQUEST..
+
+3- 
+<?php
+$stg = array(34, 5657, 45342, 232, 553, 4546, 83, 3, 490);
+$nombres_paire = array(); 
+
+foreach ($stg as $nombre) {
+    if ($nombre % 2 == 0) {
+        $nombres_paire[] = $nombre; 
+    }
+}
+
+// Affichage 
+print_r($nombres_pairs);
+?>
+
+
+4- 
+<?php
+$numero = "060-123-456"; 
+$reg = '/^060-\d{3}-\d{3}$/';
+
+if (preg_match($reg, $numero)) {
+    echo "Le format du numero est valide.";
+} else {
+    echo "Format invalide. saisir comme : 060-000-000.";
+}
+?>
+
+5-
+
+// file() lit un fichier entier et retourne son contenu sous forme de tableau (chaque ligne du fichier devient un élément du tableau).
+<?php
+$chemin = "mon_fichier.txt";
+
+if (file_exists($chemin)) {
+    $tableau = file($chemin_fichier, FILE_IGNORE_NEW_LINES);
+    
+    print_r($tableau);
+} else {
+    echo "Le fichier n'existe pas.";
+}
+?>
