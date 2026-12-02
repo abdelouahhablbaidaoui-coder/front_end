@@ -1,0 +1,7 @@
+stages:
+- test
+hello_job:
+stage: test
+script:
+- echo "Bonjour GitLab CI"
+- echo "Je suis le job $CI_JOB_NAME du pipeline $CI_PIPELINE_ID"
