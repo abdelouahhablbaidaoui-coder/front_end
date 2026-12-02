@@ -1,7 +1,7 @@
 <?php 
 $servername = "localhost" ;
 $user = "root" ;
-$modpass = "root";
+$modpass = "";
 $dbname = "gestionmed_v2";
 
 try {

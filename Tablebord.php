@@ -54,7 +54,10 @@ try {
         
         <p class="text-muted fw-bold">Nombre de visites : <?php echo $_SESSION['visites']; ?></p>
 
-        <a href="Inserermed.php" class="btn btn-primary mb-3">Ajouter +</a>
+        <div class="d-flex justify-content-between mb-3">
+            <a href="Inserermed.php" class="btn btn-primary">Ajouter +</a>
+            <input type="text" id="rechercheInput" class="form-control w-25" placeholder="Rechercher un produit...">
+        </div>
 
         <table class="table table-bordered table-hover align-middle text-center">
             <thead class="table-success"> <tr>
@@ -90,6 +93,22 @@ try {
         </table>
 
     </div>
+    <script>
+        const rechercheInput = document.getElementById('rechercheInput');
+        // Sélectionne automatiquement le corps de votre tableau existant sans modifier votre HTML
+        const tbody = document.querySelector('table tbody'); 
 
+        rechercheInput.addEventListener('input', function() {
+            const query = this.value;
+            
+            // Envoi de la saisie vers le nouveau fichier PHP
+            fetch(`recherche_ajax.php?q=${encodeURIComponent(query)}`)
+                .then(response => response.text())
+                .then(data => {
+                    tbody.innerHTML = data;
+                })
+                .catch(error => console.error('Erreur:', error));
+        });
+    </script>
 </body>
 </html>
